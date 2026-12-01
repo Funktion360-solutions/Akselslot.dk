@@ -1,0 +1,1 @@
+'use client';export default function PrintCV(){return <button className="cv-print" type="button" onClick={()=>window.print()}>Udskriv / gem CV som PDF ↗</button>}
