@@ -1,0 +1,3 @@
+import {articles,type Article} from './articles';import {configured,request,safeSources,type EditorialArticle} from './cms';
+export type PublicArticle=Article&{sources:string[]};
+export async function getPublishedArticles():Promise<PublicArticle[]>{if(!configured)return articles.map(a=>({...a,sources:[]}));const rows=await request<EditorialArticle[]>('/rest/v1/editorial_articles?select=slug,title,category,excerpt,body,publish_at,sources&status=eq.published&publish_at=lte.'+encodeURIComponent(new Date().toISOString())+'&order=publish_at.desc');return rows.map(a=>({slug:a.slug,title:a.title,category:a.category,excerpt:a.excerpt,date:a.publish_at!,paragraphs:a.body.split(/\n\s*\n/).filter(Boolean),sources:safeSources(a.sources)}))}

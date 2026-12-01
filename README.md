@@ -1,11 +1,5 @@
-# akselslot.dk — version 2.0
-Next.js App Router, React, TypeScript.
-
-## Lokal start
-`npm install` og derefter `npm run dev`. Produktionsbuild: `npm run build`.
-
-## Originalfotografi
-Tilføj den originale JPEG som `public/aksel-original.jpeg` før publicering. Billedet vises uden filter, retouchering eller beskæring. Fotoet mangler indtil det er uploadet.
-
-## Vercel
-Forbind repositoryet med det eksisterende projekt `akselslot`. Behold Next.js-framework og Node.js 22.x. Artikler vedligeholdes i `lib/articles.ts`. Søgeindeksering er deaktiveret indtil lancering. Ingen database, CMS eller tracking er inkluderet.
+# akselslot.dk — version 3.0
+Next.js App Router, React, TypeScript. `npm install`, `npm run dev`, `npm run build`.
+Original photo in public/aksel-original.jpeg, unchanged. Public design retained.
+## CMS
+/admin includes article editing, drafts, publishing, future publication dates, source links, preview, and password login. It is intentionally inactive until the dedicated Supabase project is configured. Run supabase/setup.sql in that project, verify RLS with anon and editor roles, create the confirmed Auth user, disable public signups, and assign editorial_admin=true in app_metadata for that exact account. Configure the two public environment variables from .env.example in Vercel. Redeploy and test login and publish before using it. No service-role key needed. The static existing article is used only when database is not configured; setup SQL imports it. Admin access tokens live in memory only, so reload or session expiry requires login. Future articles are visible automatically after publish_at through RLS; no cron. No media library, newsletter, Metricool or analytics yet. SEO indexing disabled pending launch.

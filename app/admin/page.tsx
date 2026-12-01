@@ -1,0 +1,1 @@
+import type {Metadata} from 'next';import Editor from './editor';import './admin.css';export const metadata:Metadata={title:'Redaktion',robots:{index:false,follow:false}};export default function Page(){return <Editor/>}
