@@ -6,3 +6,6 @@ The akselslot schema is installed in the existing Funktion360 Supabase project. 
 
 ## CMS activation
 The editor authorization has been added to the existing verified website account. Keep NEXT_PUBLIC_CMS_ENABLED=false until akselslot has been added to the existing exposed schemas in Data API settings and REST access has been tested. Then set true and redeploy. Admin logout is scoped to the current session to avoid signing out shared-project users elsewhere. Calendar, search and word counts are implemented. No global authentication settings were changed.
+
+## Redaktion 5.0
+Private idea and knowledge library items use akselslot.workspace_items. CV entries use akselslot.cv_entries and the public CV reads visible entries live. Migration documented in supabase/workspace.sql (already applied). Admin permissions remain based on app_metadata. New CV entries are hidden by default. No external publication, media uploads, analytics or mailing lists enabled.
