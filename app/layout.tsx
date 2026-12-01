@@ -1,0 +1,5 @@
+import type {Metadata} from 'next';
+import Link from 'next/link';
+import './globals.css';
+export const metadata:Metadata={title:{default:'Aksel Slot — Socialrådgiverstuderende',template:'%s | Aksel Slot'},description:'Personlige og faglige perspektiver på socialt arbejde, jura og samfund.',robots:{index:false,follow:false}};
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="da"><body><a className="skip" href="#main">Gå til indhold</a><header className="wrap masthead"><Link className="wordmark" href="/">Aksel Slot</Link><nav aria-label="Hovedmenu"><Link href="/indlaeg">Indlæg</Link><Link href="/om">Om mig</Link><Link href="/engagement">Engagement</Link><Link href="/kontakt">Kontakt</Link></nav></header><main id="main">{children}</main><footer><div className="wrap foot"><div><Link className="wordmark" href="/">Aksel Slot</Link><p>Socialrådgiverstuderende · Aalborg</p></div><div><Link href="/kontakt">Kontakt</Link><a href="https://lnkd.in/p/evqAmC9Q">LinkedIn ↗</a></div><small>© 2026 Aksel Slot · Egne synspunkter</small></div></footer></body></html>}
